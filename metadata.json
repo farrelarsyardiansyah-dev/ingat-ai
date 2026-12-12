@@ -1,0 +1,6 @@
+{
+  "name": "ingat.ai",
+  "description": "Platform diagnosis pemahaman belajar berbasis AI yang melacak konsep prasyarat dan menyusun jalur belajar remedial secara personal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

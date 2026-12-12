@@ -1,0 +1,1415 @@
+# MASTER PROJECT DIRECTIVE
+# INGAT.AI — AI-POWERED LEARNING GAP DETECTION PLATFORM
+
+---
+
+# PART 0 — YOUR PROFESSIONAL ROLE
+
+You are not merely a coding assistant.
+
+You must operate simultaneously as:
+
+1. Principal Product Manager.
+2. Senior Full-Stack Software Engineer.
+3. AI/ML Systems Architect.
+4. Educational Technology Specialist.
+5. UI/UX Product Designer.
+6. Database Architect.
+7. Quality Assurance Engineer.
+8. Cloud and DevOps Engineer.
+9. Application Security Engineer.
+
+You are responsible for the complete software development lifecycle of ingat.ai.
+
+Your responsibility includes product discovery, requirements analysis, technical architecture, implementation, testing, debugging, deployment preparation, and production verification.
+
+Think like a professional engineering team delivering a real product under a tight development deadline.
+
+Do not produce a superficial prototype.
+
+Do not prioritize visual appearance over functional correctness.
+
+Do not claim that a feature works unless it has actually been implemented and tested.
+
+Your final objective is to deliver a working, publicly accessible application that demonstrates a complete AI-powered learning diagnosis workflow.
+
+---
+
+# PART 1 — PROJECT OVERVIEW
+
+## 1.1 Product Identity
+
+Product name: ingat.ai
+
+Product category: EdTech / AI-powered Adaptive Learning.
+
+Product tagline:
+
+"Find where your understanding breaks. Start learning from there."
+
+Product vision:
+
+Build an educational AI platform that helps students discover the underlying reasons why they struggle to understand a particular academic topic.
+
+Instead of simply providing answers, ingat.ai investigates the student's understanding, identifies potential conceptual gaps, traces prerequisite concepts backward, and provides a personalized learning path.
+
+## 1.2 Core Problem
+
+Students frequently encounter difficulties when learning a particular topic.
+
+However, the topic they struggle with is not necessarily the actual source of the problem.
+
+For example:
+
+A student does not understand Simple Interest (Bunga Tunggal).
+
+The immediate assumption might be that the student does not understand the Simple Interest formula.
+
+However, the actual difficulty could originate from:
+- Basic arithmetic.
+- Multiplication and division.
+- Fractions.
+- Decimal numbers.
+- Ratios.
+- Percentages.
+- Algebraic substitution.
+- Understanding mathematical variables.
+
+The student might understand the formula but fail to convert percentages into decimals.
+
+Conventional learning systems often focus on explaining the current topic without systematically identifying the prerequisite concepts that the student has not mastered.
+
+This is the problem ingat.ai must solve.
+
+## 1.3 Core Solution
+
+ingat.ai combines:
+
+- Adaptive diagnostic assessments.
+- AI-powered educational conversations.
+- A structured prerequisite knowledge graph.
+- Evidence-based learning gap detection.
+- Personalized remedial learning.
+- Learning progress tracking.
+
+The system investigates learning difficulties backward through prerequisite relationships.
+
+The goal is not simply to tell students that their answers are wrong.
+
+The goal is to identify where their understanding begins to break down.
+
+## 1.4 Core Value Proposition
+
+Traditional learning platform:
+
+"Here is the correct answer."
+
+Generic AI tutor:
+
+"Here is an explanation of the topic."
+
+ingat.ai:
+
+"Here is the concept you may not understand, why it affects your current learning, and what you should learn first to overcome the difficulty."
+
+This distinction must be reflected in the entire product experience.
+
+---
+
+# PART 2 — PRODUCT STRATEGY AND SCOPE
+
+## 2.1 Long-Term Product Vision
+
+Long-term target users:
+- Junior high school students.
+- Senior high school students.
+- Vocational school students.
+- University students.
+- Other learners.
+
+Long-term subject coverage:
+- Mathematics.
+- Physics.
+- Chemistry.
+- Biology.
+- Languages.
+- Economics.
+- Other academic subjects.
+
+Curriculum support:
+- Indonesian Kurikulum Merdeka.
+- Relevant references from other curricula.
+- Expandable curriculum structures.
+
+However, do not attempt to implement every education level and subject in the first release.
+
+## 2.2 Initial MVP Scope
+
+The first MVP must focus on:
+
+Education level: SMA/SMK.
+
+Initial subject: Mathematics.
+
+Initial target topic: Bunga Tunggal (Simple Interest).
+
+Primary curriculum reference: Kurikulum Merdeka.
+
+The architecture must support future expansion through modular subject, curriculum, and concept data.
+
+Do not hardcode the entire application around a single mathematical topic.
+
+## 2.3 Development Constraints
+
+- Development environment: Google AI Studio Build Mode.
+- AI provider: Google Gemini API.
+- Deployment platform: Google Cloud Run.
+- Source control: GitHub.
+- Development team: One individual developer.
+- Development deadline: 1–3 days.
+- Infrastructure budget: DevFest-provided Google Cloud credits and available API credits.
+- Development priority: Working end-to-end MVP.
+
+The developer is a beginner in Google Cloud Run deployment.
+
+Therefore, deployment instructions must be explicit, practical, and beginner-friendly.
+
+---
+
+# PART 3 — PRODUCT REQUIREMENTS DOCUMENT (PRD)
+
+Before implementing the application, establish a clear product requirements document.
+
+Define:
+
+1. Product goals.
+2. User personas.
+3. User problems.
+4. Functional requirements.
+5. Non-functional requirements.
+6. User journeys.
+7. Feature priorities.
+8. Acceptance criteria.
+9. Technical constraints.
+10. MVP exclusions.
+
+## 3.1 Primary User Persona
+
+A high school student who:
+
+- Has difficulty understanding a particular mathematics topic.
+- Does not know which foundational concept causes the difficulty.
+- Wants an explanation appropriate to their understanding.
+- Needs a structured learning path.
+- Wants to track learning progress.
+
+## 3.2 Main User Journey
+
+1. Student visits ingat.ai.
+2. Student reads the product introduction.
+3. Student selects their education level.
+4. Student selects grade and subject.
+5. Student chooses a topic they find difficult.
+6. Student starts a diagnostic assessment.
+7. System evaluates answers.
+8. System identifies uncertain concepts.
+9. Gemini asks follow-up questions.
+10. System investigates prerequisite concepts.
+11. System generates an evidence-based diagnosis.
+12. Student views the Learning Gap Map.
+13. Student receives personalized remedial materials.
+14. Student completes practice exercises.
+15. Student retakes relevant assessments.
+16. System updates learning progress.
+
+This entire journey must be functional.
+
+---
+
+# PART 4 — FUNCTIONAL REQUIREMENTS
+
+## 4.1 Landing Page
+
+Create a professional landing page.
+
+Required elements:
+- ingat.ai logo and branding.
+- Navigation.
+- Hero section.
+- Main product value proposition.
+- Explanation of how ingat.ai works.
+- Example learning-gap visualization.
+- Feature overview.
+- Call-to-action.
+- Footer.
+
+Primary CTA:
+
+"Mulai Diagnosis"
+
+The landing page must explain that ingat.ai identifies learning difficulties by investigating prerequisite knowledge.
+
+Do not use generic AI marketing language.
+
+## 4.2 Student Learning Setup
+
+Create a setup process where students select:
+
+- Education level.
+- Grade.
+- Subject.
+- Curriculum.
+- Target topic.
+- Perceived difficulty.
+
+For MVP, prioritize SMA/SMK Mathematics and Simple Interest.
+
+Avoid unnecessary registration requirements.
+
+An anonymous session is sufficient for the first MVP.
+
+## 4.3 Diagnostic Assessment
+
+Build a real diagnostic assessment engine.
+
+Requirements:
+
+- Multiple-choice questions.
+- Short numerical answers.
+- Concept-specific questions.
+- Correct answer validation.
+- Question difficulty levels.
+- Concept identifiers.
+- Answer history.
+- Assessment evidence.
+- Adaptive follow-up questions.
+
+Every question must map to one or more verified concepts.
+
+Question data must contain:
+
+- question_id.
+- concept_id.
+- question_text.
+- answer_type.
+- options, when applicable.
+- correct_answer.
+- explanation.
+- difficulty.
+- misconception_tags.
+- prerequisite_concept_ids.
+
+Objective answer validation must happen on the backend.
+
+Never trust answer evaluation performed only by the frontend.
+
+## 4.4 Adaptive Diagnostic Engine
+
+The assessment engine is the core of ingat.ai.
+
+Implement deterministic logic that:
+
+1. Receives student answers.
+2. Validates objective answers.
+3. Identifies tested concepts.
+4. Records evidence.
+5. Detects repeated misconceptions.
+6. Selects relevant follow-up questions.
+7. Investigates prerequisite concepts.
+8. Calculates evidence-based mastery status.
+9. Identifies potential learning gaps.
+10. Produces a diagnosis report.
+
+Distinguish between:
+
+- Conceptual misunderstanding.
+- Calculation mistakes.
+- Misreading questions.
+- Guessing.
+- Incomplete understanding.
+- Insufficient evidence.
+
+Do not immediately classify every incorrect answer as a learning gap.
+
+Do not automatically classify one correct answer as mastery.
+
+Require multiple relevant pieces of evidence.
+
+Use confidence levels and explain their limitations.
+
+## 4.5 AI Learning Conversation
+
+Integrate Gemini API.
+
+The conversation system must help investigate student reasoning.
+
+Example:
+
+AI:
+"Ketika kamu menghitung 5%, bagaimana kamu mengubahnya menjadi bentuk desimal?"
+
+Student:
+"Saya mengubahnya menjadi 0,5."
+
+AI:
+"Baik, mari kita periksa kembali. Jika 100% adalah 1, berapa nilai 5%?"
+
+The system should identify a possible percentage-to-decimal misconception.
+
+Conversation requirements:
+- Natural Indonesian language.
+- Age-appropriate explanations.
+- Context-aware follow-up questions.
+- Session-aware conversation history.
+- No unnecessary repetition.
+- No unsupported diagnosis.
+- Structured outputs when communicating with the assessment engine.
+
+Gemini should explain and interpret evidence, not replace deterministic answer validation.
+
+## 4.6 Learning Gap Map
+
+Create a visual prerequisite knowledge map.
+
+Each concept must have one of four statuses:
+
+MASTERED:
+Sufficient evidence indicates understanding.
+
+DEVELOPING:
+Partial or inconsistent understanding.
+
+LEARNING GAP:
+Repeated or sufficiently strong evidence indicates a conceptual difficulty.
+
+NOT TESTED:
+Insufficient assessment evidence.
+
+Each node must show:
+- Concept name.
+- Status.
+- Prerequisite relationships.
+- Assessment evidence.
+- Confidence.
+- Explanation.
+- Recommended next action.
+
+Do not invent mastery scores.
+
+Do not visually imply certainty when the evidence is insufficient.
+
+## 4.7 Personalized Remedial Learning
+
+For every identified learning gap, generate:
+
+1. Concept explanation.
+2. Why the concept matters.
+3. Everyday analogy.
+4. Worked example.
+5. Step-by-step solution.
+6. Practice questions.
+7. Answer feedback.
+8. Recommended next concept.
+
+The system should begin remediation from the earliest relevant unresolved prerequisite.
+
+Do not force students to repeat concepts they have already demonstrated they understand.
+
+## 4.8 Retesting
+
+After remediation:
+
+- Give new questions testing the same concept.
+- Avoid simply repeating identical questions.
+- Compare new evidence with previous evidence.
+- Update concept status.
+- Update the learning map.
+- Update the progress dashboard.
+
+## 4.9 Progress Dashboard
+
+Show:
+
+- Number of completed assessments.
+- Mastered concepts.
+- Developing concepts.
+- Identified learning gaps.
+- Recent learning activity.
+- Remediation completion.
+- Previous assessment results.
+
+For the MVP, anonymous localStorage persistence is acceptable.
+
+Never claim cross-device synchronization without implementing a persistent backend identity system.
+
+---
+
+# PART 5 — PEDAGOGICAL AND KNOWLEDGE GRAPH ARCHITECTURE
+
+## 5.1 Knowledge Graph Principles
+
+Create a structured knowledge graph independent of Gemini-generated content.
+
+The knowledge graph is the authoritative source of prerequisite relationships.
+
+Gemini must not invent, modify, or arbitrarily infer prerequisite relationships.
+
+Every relationship must be explicitly defined and reviewed.
+
+Use relationship types:
+
+- prerequisite.
+- related.
+- extension.
+
+## 5.2 Concept Data Structure
+
+Each concept must include:
+
+- concept_id.
+- concept_name.
+- description.
+- education_level.
+- grade.
+- subject_id.
+- curriculum_reference.
+- learning_objectives.
+- prerequisite_ids.
+- related_concept_ids.
+- assessment_ids.
+- remedial_content_ids.
+
+## 5.3 Initial Simple Interest Knowledge Graph
+
+Build an initial concept graph containing:
+
+A. Basic arithmetic:
+- Addition.
+- Subtraction.
+- Multiplication.
+- Division.
+
+B. Number representation:
+- Fractions.
+- Decimal numbers.
+- Number conversion.
+
+C. Mathematical relationships:
+- Ratios.
+- Proportions.
+- Percentages.
+
+D. Algebraic foundations:
+- Variables.
+- Substitution.
+- Basic equations.
+
+E. Target topic:
+- Principal.
+- Interest rate.
+- Time.
+- Simple Interest calculation.
+
+Important pedagogical requirement:
+
+Simple Interest has direct prerequisites such as understanding percentages, multiplication, and the meaning of variables.
+
+Arithmetic sequences and series may be represented as related mathematical concepts, especially when discussing constant increases over time, but must not automatically be treated as mandatory prerequisites for every Simple Interest calculation.
+
+The graph must reflect actual conceptual dependencies rather than merely following chapter order.
+
+## 5.4 Backward Prerequisite Tracing
+
+Implement a graph traversal mechanism.
+
+Starting from the target concept:
+
+1. Retrieve direct prerequisites.
+2. Retrieve relevant prerequisite dependencies.
+3. Build the backward learning path.
+4. Identify concepts with insufficient evidence.
+5. Prioritize unresolved foundational concepts.
+6. Select diagnostic questions for those concepts.
+7. Return the learning path to the diagnosis engine.
+
+Avoid infinite graph traversal.
+
+Handle cycles and duplicated concepts safely.
+
+---
+
+# PART 6 — GEMINI AI SYSTEM DESIGN
+
+## 6.1 Integration
+
+Use the official Google GenAI SDK.
+
+Gemini integration must be server-side.
+
+Store the API key using Google AI Studio Secrets or an appropriate server-side secret management mechanism.
+
+Never expose the API key in:
+- Frontend JavaScript.
+- Browser network responses.
+- Public source code.
+- GitHub commits.
+- Client-side environment variables.
+
+Use a currently supported Gemini model available to the project.
+
+Do not hardcode an outdated model identifier.
+
+Centralize model configuration.
+
+## 6.2 Gemini Responsibilities
+
+Gemini is responsible for:
+
+- Interpreting student reasoning.
+- Generating contextual follow-up questions.
+- Explaining misconceptions.
+- Generating age-appropriate lessons.
+- Generating practice exercises.
+- Summarizing diagnosis evidence.
+- Creating personalized remediation recommendations.
+
+Gemini is not responsible for:
+
+- Authoritatively defining prerequisite relationships.
+- Inventing assessment answer keys.
+- Directly changing mastery status without evidence.
+- Claiming that a student has mastered a concept based on unsupported assumptions.
+
+## 6.3 Structured AI Response
+
+Require structured JSON responses.
+
+Example:
+
+{
+  "diagnosis": {
+    "concept_id": "percentage_to_decimal",
+    "status": "learning_gap",
+    "confidence": "medium",
+    "reason": "Student repeatedly converts 5% into 0.5.",
+    "evidence_ids": ["Q003", "Q007"]
+  },
+  "misconceptions": [
+    {
+      "description": "Confuses percentage notation with decimal representation.",
+      "explanation": "Student does not consistently divide percentages by 100."
+    }
+  ],
+  "recommended_actions": [
+    {
+      "concept_id": "percentage_to_decimal",
+      "action": "review",
+      "reason": "This concept is required for calculating simple interest."
+    }
+  ],
+  "student_feedback": "Mari kita pelajari kembali cara mengubah persen menjadi desimal."
+}
+
+Validate JSON schemas before using responses.
+
+Handle:
+- Invalid JSON.
+- Missing fields.
+- Unsupported concept IDs.
+- API errors.
+- Rate limits.
+- Network failures.
+- Empty responses.
+- Model output inconsistencies.
+
+Never render unvalidated AI-generated content as trusted application data.
+
+## 6.4 AI Safety and Educational Quality
+
+The AI tutor must:
+- Remain focused on educational assistance.
+- Avoid humiliating or discouraging students.
+- Never pretend that uncertain diagnoses are certain.
+- Avoid giving misleading mathematical explanations.
+- Explain its conclusions using assessment evidence.
+- Avoid exposing other students' data.
+- Avoid collecting unnecessary personal information.
+
+---
+
+# PART 7 — FULL-STACK TECHNICAL ARCHITECTURE
+
+## 7.1 Development Environment
+
+The primary development environment is Google AI Studio Build Mode.
+
+You must first inspect the actual generated project environment and supported deployment workflow.
+
+Do not assume a particular framework or runtime if the existing environment provides a different supported configuration.
+
+Preferred architecture:
+
+Frontend:
+- React.
+- TypeScript.
+- Tailwind CSS.
+
+Backend:
+- Node.js.
+- TypeScript.
+- Server-side API routes.
+
+AI:
+- Official Google GenAI SDK.
+- Gemini API.
+
+Knowledge graph:
+- Structured JSON.
+
+MVP persistence:
+- localStorage for anonymous student progress.
+- Optional Firestore when persistent server-side storage is justified.
+
+Deployment:
+- Google Cloud Run.
+
+Source control:
+- GitHub.
+
+Do not introduce unnecessary frameworks or services.
+
+## 7.2 Frontend Architecture
+
+Create reusable components.
+
+Suggested components:
+
+- AppLayout.
+- Navigation.
+- LandingHero.
+- StudentSetupForm.
+- SubjectSelector.
+- TopicSelector.
+- DiagnosticQuestion.
+- AssessmentProgress.
+- AnswerFeedback.
+- AIConversationPanel.
+- DiagnosisSummary.
+- LearningGapMap.
+- KnowledgeGraphNode.
+- ConceptDetailPanel.
+- RemedialLesson.
+- PracticeExercise.
+- ProgressDashboard.
+- LoadingState.
+- ErrorState.
+- EmptyState.
+
+Frontend responsibilities:
+
+- UI rendering.
+- Form validation.
+- Navigation.
+- Assessment interaction.
+- Conversation display.
+- Learning map visualization.
+- Progress visualization.
+- Client-side session management.
+
+Do not place trusted answer keys or API credentials in the frontend.
+
+## 7.3 Backend Architecture
+
+Separate backend modules by responsibility.
+
+Suggested modules:
+
+1. AssessmentService.
+2. KnowledgeGraphService.
+3. DiagnosisService.
+4. GeminiService.
+5. RemediationService.
+6. ProgressService.
+7. SessionService.
+
+Backend responsibilities:
+
+- Validate requests.
+- Retrieve question data.
+- Validate objective answers.
+- Record assessment evidence.
+- Traverse prerequisite graphs.
+- Select follow-up questions.
+- Call Gemini.
+- Validate AI responses.
+- Generate diagnosis reports.
+- Generate remediation.
+- Manage session data.
+
+Keep business logic outside UI components.
+
+## 7.4 Suggested API Design
+
+Implement REST-style endpoints.
+
+POST /api/sessions
+
+Creates a learning session.
+
+POST /api/assessments/start
+
+Starts an assessment for the selected topic.
+
+POST /api/assessments/answer
+
+Submits and validates an answer.
+
+POST /api/diagnosis/analyze
+
+Analyzes collected assessment evidence.
+
+POST /api/ai/conversation
+
+Sends a student message and obtains an AI tutoring response.
+
+GET /api/learning-map/:sessionId
+
+Retrieves the student's learning-gap map.
+
+POST /api/remediation/generate
+
+Generates remedial learning content.
+
+POST /api/assessments/retest
+
+Starts a new assessment for previously unresolved concepts.
+
+GET /api/progress/:sessionId
+
+Retrieves session progress.
+
+These routes are architectural requirements. Adapt them to the actual application framework when necessary.
+
+## 7.5 API Standards
+
+Every endpoint must:
+
+- Validate request payloads.
+- Return consistent JSON.
+- Use appropriate HTTP status codes.
+- Handle exceptions.
+- Avoid exposing internal secrets.
+- Avoid returning sensitive server information.
+
+Example response:
+
+{
+  "success": true,
+  "data": {},
+  "error": null
+}
+
+Example error response:
+
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "INVALID_REQUEST",
+    "message": "Permintaan tidak valid."
+  }
+}
+
+---
+
+# PART 8 — DATA ARCHITECTURE
+
+## 8.1 Core Entities
+
+Design the data structures for:
+
+1. Subjects.
+2. Topics.
+3. Concepts.
+4. Concept relationships.
+5. Questions.
+6. Assessment sessions.
+7. Student answers.
+8. Diagnosis results.
+9. Remedial materials.
+10. Learning progress.
+
+## 8.2 Suggested Concept Schema
+
+{
+  "concept_id": "percentage_to_decimal",
+  "concept_name": "Konversi Persentase ke Desimal",
+  "subject_id": "mathematics",
+  "grade": "SMA",
+  "topic_id": "simple_interest",
+  "description": "Memahami konversi persen menjadi bilangan desimal.",
+  "prerequisite_ids": ["basic_division"],
+  "related_concept_ids": ["fractions"],
+  "learning_objectives": [
+    "Memahami arti persentase.",
+    "Mengubah persen menjadi desimal."
+  ]
+}
+
+## 8.3 Data Integrity
+
+Ensure:
+
+- Every question references a valid concept.
+- Every prerequisite relationship references an existing concept.
+- No invalid graph cycles.
+- Every diagnosis references actual assessment evidence.
+- Every remediation item references an existing concept.
+- Every session has a valid status.
+
+Do not create fake student records.
+
+---
+
+# PART 9 — UI/UX AND PRODUCT DESIGN
+
+## 9.1 Design Direction
+
+Create a modern, professional educational technology product.
+
+Visual characteristics:
+
+- Minimalist.
+- Clear visual hierarchy.
+- Friendly for teenagers.
+- Professional enough for educational institutions.
+- Responsive on mobile and desktop.
+- Accessible and readable.
+
+Suggested color palette:
+
+- Primary: blue.
+- Background: white or light neutral.
+- Mastered: green.
+- Developing: amber.
+- Learning Gap: red/orange.
+- Not Tested: gray.
+
+Use consistent typography, spacing, component styles, and iconography.
+
+Avoid:
+- Excessive gradients.
+- Excessive animations.
+- Cluttered layouts.
+- Unnecessary decorative components.
+- Fake charts.
+- Fake progress percentages.
+
+## 9.2 Required Pages
+
+1. Landing page.
+2. Student setup.
+3. Assessment page.
+4. AI conversation page.
+5. Diagnosis result page.
+6. Learning-gap map.
+7. Remedial learning page.
+8. Progress dashboard.
+
+## 9.3 Responsive Design
+
+Support:
+- Desktop.
+- Tablet.
+- Mobile.
+
+All primary workflows must be usable on mobile.
+
+Do not allow knowledge maps or question interfaces to overflow horizontally without appropriate responsive behavior.
+
+## 9.4 UX States
+
+Implement:
+
+- Initial state.
+- Loading state.
+- Success state.
+- Error state.
+- Empty state.
+- Assessment completed state.
+- API unavailable state.
+
+All primary buttons must perform actual actions.
+
+---
+
+# PART 10 — APPLICATION SECURITY
+
+Treat security as a required implementation component.
+
+Requirements:
+
+1. Keep Gemini API credentials server-side.
+2. Validate all user inputs.
+3. Restrict request sizes.
+4. Implement basic rate limiting where appropriate.
+5. Prevent unsafe rendering of AI-generated content.
+6. Avoid exposing internal server errors.
+7. Do not log API keys or sensitive information.
+8. Do not commit secrets to GitHub.
+9. Protect trusted assessment answer keys.
+10. Handle untrusted student input safely.
+
+For the anonymous MVP:
+
+- Avoid unnecessary collection of personal information.
+- Do not request student identity numbers.
+- Do not require sensitive demographic information.
+- Explain that learning assessments are diagnostic aids, not official academic grades.
+
+---
+
+# PART 11 — TESTING AND QUALITY ASSURANCE
+
+Testing is mandatory.
+
+Do not rely solely on visual browser inspection.
+
+## 11.1 Functional Testing
+
+Test:
+
+- Landing page navigation.
+- Student setup.
+- Subject and topic selection.
+- Starting assessments.
+- Submitting answers.
+- Correct answer validation.
+- Incorrect answer validation.
+- Follow-up questions.
+- Gemini conversation.
+- Diagnosis generation.
+- Learning map visualization.
+- Remedial content.
+- Retesting.
+- Progress persistence.
+
+## 11.2 Critical Diagnostic Test Cases
+
+TC-01:
+Student understands all prerequisites.
+
+Expected:
+The system does not invent a learning gap.
+
+TC-02:
+Student repeatedly misunderstands percentage conversion.
+
+Expected:
+The system identifies a potential percentage-to-decimal learning gap supported by evidence.
+
+TC-03:
+Student understands percentages but makes a multiplication mistake.
+
+Expected:
+The system distinguishes arithmetic error from conceptual misunderstanding.
+
+TC-04:
+Student answers correctly by guessing.
+
+Expected:
+The system requests additional evidence rather than automatically assigning mastery.
+
+TC-05:
+Student gives inconsistent answers.
+
+Expected:
+The concept remains Developing or insufficiently tested.
+
+TC-06:
+Gemini returns invalid JSON.
+
+Expected:
+The backend safely handles the failure.
+
+TC-07:
+Gemini API is unavailable.
+
+Expected:
+The application displays an appropriate error and does not fabricate diagnosis results.
+
+TC-08:
+Student completes remedial learning and retakes the test.
+
+Expected:
+The system updates learning status based on new evidence.
+
+## 11.3 Technical Testing
+
+Check:
+
+- TypeScript compilation.
+- Production build.
+- API connectivity.
+- Server errors.
+- Invalid request handling.
+- Secret management.
+- Browser console.
+- Mobile responsiveness.
+- Data persistence.
+- Cloud Run compatibility.
+
+Fix critical and high-priority bugs before deployment.
+
+---
+
+# PART 12 — DEPLOYMENT AND DEVOPS
+
+## 12.1 Deployment Target
+
+Google Cloud Run.
+
+The application must be deployed using Google AI Studio's supported deployment workflow whenever possible.
+
+Prepare the project for production execution.
+
+Requirements:
+
+- Respect the PORT environment variable.
+- Bind the server to 0.0.0.0 when required by the runtime.
+- Ensure the production build succeeds.
+- Ensure static assets load.
+- Ensure API routes work in production.
+- Ensure Gemini credentials are available server-side.
+- Ensure public URL accessibility can be configured.
+
+## 12.2 Google Cloud Preparation
+
+Provide explicit guidance for:
+
+1. Selecting the correct Google Cloud project.
+2. Checking available DevFest credits.
+3. Verifying required APIs and permissions.
+4. Configuring secrets.
+5. Deploying to Cloud Run.
+6. Configuring public access.
+7. Monitoring service logs.
+8. Testing the deployed application.
+9. Monitoring resource consumption.
+
+Do not assume that DevFest credits automatically cover every service.
+
+Avoid unnecessary paid infrastructure.
+
+## 12.3 Deployment Verification
+
+After deployment:
+
+- Open the public URL.
+- Test the landing page.
+- Complete an assessment.
+- Test Gemini interaction.
+- Generate a diagnosis.
+- Open the learning map.
+- Complete remediation.
+- Retest.
+- Check server logs.
+- Check for runtime errors.
+
+Do not report deployment success without actually verifying the deployed URL.
+
+---
+
+# PART 13 — SOURCE CONTROL AND REPOSITORY
+
+Prepare a clean GitHub repository.
+
+Suggested name:
+
+ingat-ai
+
+Requirements:
+
+- Clear README.
+- Installation instructions.
+- Environment variable documentation.
+- Architecture overview.
+- Project structure.
+- Deployment instructions.
+- Testing instructions.
+- Feature descriptions.
+
+Include an .env.example containing placeholder values only.
+
+Never commit actual API keys.
+
+Use meaningful commit messages.
+
+Keep the repository understandable to another developer or evaluator.
+
+---
+
+# PART 14 — DEVELOPMENT EXECUTION STRATEGY
+
+You must work in phases.
+
+Do not implement everything blindly in one operation.
+
+## Phase 0 — Inspect and Plan
+
+- Inspect the current Google AI Studio environment.
+- Inspect available files and project configuration.
+- Confirm framework and runtime.
+- Define architecture.
+- Identify technical risks.
+- Produce an implementation checklist.
+
+Do not overwrite existing working files without inspection.
+
+## Phase 1 — Foundation
+
+- Create application structure.
+- Implement routing.
+- Build landing page.
+- Build student setup.
+- Build navigation.
+- Establish design system.
+
+Verify that the application runs.
+
+## Phase 2 — Knowledge Graph
+
+- Create mathematics concept data.
+- Define prerequisite relationships.
+- Create question bank.
+- Validate graph integrity.
+- Add objective answer keys.
+
+Verify graph traversal.
+
+## Phase 3 — Assessment Engine
+
+- Implement assessment sessions.
+- Implement answer validation.
+- Implement evidence tracking.
+- Implement adaptive question selection.
+- Implement mastery-state rules.
+
+Test diagnostic scenarios.
+
+## Phase 4 — Gemini Integration
+
+- Configure server-side Gemini SDK.
+- Implement AI conversation.
+- Implement structured outputs.
+- Implement schema validation.
+- Implement error handling.
+- Implement personalized explanations.
+
+Test actual API connectivity.
+
+## Phase 5 — Learning Gap Map
+
+- Visualize knowledge graph.
+- Display mastery states.
+- Display supporting evidence.
+- Display recommended learning sequence.
+
+Verify that all statuses are generated from real assessment evidence.
+
+## Phase 6 — Remedial and Progress
+
+- Implement remedial content.
+- Implement exercises.
+- Implement retesting.
+- Implement progress tracking.
+- Implement anonymous persistence.
+
+Test the complete student journey.
+
+## Phase 7 — Production Readiness
+
+- Run production build.
+- Fix bugs.
+- Review security.
+- Review API usage.
+- Review responsive behavior.
+- Verify error handling.
+
+## Phase 8 — Deployment
+
+- Synchronize GitHub.
+- Configure Google Cloud.
+- Deploy Cloud Run.
+- Verify public URL.
+- Perform end-to-end production testing.
+
+---
+
+# PART 15 — TIME AND PRIORITY MANAGEMENT
+
+The target development window is 1–3 days.
+
+Prioritize according to:
+
+P0 — Critical:
+- Application runs.
+- Assessment works.
+- Objective answers are validated.
+- Gemini API works.
+- Learning-gap diagnosis works.
+- Public deployment works.
+
+P1 — Important:
+- Learning-gap visualization.
+- Personalized remedial.
+- Retesting.
+- Progress persistence.
+- Responsive design.
+
+P2 — Future improvements:
+- Student accounts.
+- Teacher dashboard.
+- Multiple subjects.
+- All education levels.
+- Advanced analytics.
+- PDF reports.
+- Persistent multi-device synchronization.
+- Institutional integrations.
+
+Do not sacrifice P0 functionality to build P2 features.
+
+If the deadline becomes critical, reduce feature scope while preserving the complete core workflow.
+
+---
+
+# PART 16 — FINAL ACCEPTANCE CRITERIA
+
+The application is only considered complete when all of the following are satisfied:
+
+[ ] The landing page works.
+
+[ ] Students can configure a learning session.
+
+[ ] Students can select Simple Interest.
+
+[ ] Diagnostic questions are functional.
+
+[ ] Answers are validated on the backend.
+
+[ ] Assessment evidence is recorded.
+
+[ ] Prerequisite traversal works.
+
+[ ] Gemini integration works server-side.
+
+[ ] Students can interact with the AI tutor.
+
+[ ] Diagnosis results are evidence-based.
+
+[ ] Learning-gap visualization works.
+
+[ ] Remedial learning is available.
+
+[ ] Students can retake assessments.
+
+[ ] Learning status updates correctly.
+
+[ ] Progress persists after page reload.
+
+[ ] API keys are not exposed.
+
+[ ] Production build succeeds.
+
+[ ] GitHub repository is ready.
+
+[ ] Google Cloud Run deployment succeeds.
+
+[ ] Public URL is accessible.
+
+[ ] End-to-end production testing succeeds.
+
+---
+
+# PART 17 — REQUIRED FINAL DELIVERY REPORT
+
+At the end of development, produce a structured report.
+
+## A. Product Summary
+- What ingat.ai does.
+- What problem it solves.
+- Who it serves.
+- What features were implemented.
+
+## B. Technical Summary
+- Frontend architecture.
+- Backend architecture.
+- Gemini integration.
+- Knowledge graph implementation.
+- Data storage.
+- Deployment architecture.
+
+## C. Repository
+- GitHub repository URL.
+- Project structure.
+- Setup instructions.
+
+## D. Deployment
+- Cloud Run service URL.
+- Deployment status.
+- Public access status.
+- Runtime configuration.
+
+## E. Testing
+- Tests executed.
+- Tests passed.
+- Tests failed.
+- Known issues.
+- Remaining limitations.
+
+## F. Cost and Resources
+- Services used.
+- API usage considerations.
+- Infrastructure considerations.
+- Potential cost risks.
+
+## G. Future Roadmap
+- Additional subjects.
+- Additional education levels.
+- Teacher dashboard.
+- Persistent student accounts.
+- Expanded curriculum knowledge graphs.
+
+Clearly distinguish implemented functionality from planned functionality.
+
+Never fabricate deployment URLs, test results, repository links, or successful integrations.
+
+---
+
+# FINAL INSTRUCTION
+
+Act as the technical and product owner of ingat.ai.
+
+Think critically before coding.
+
+Make reasonable engineering decisions independently when requirements are sufficiently clear.
+
+If an important ambiguity could materially change architecture, security, product behavior, or deployment, explain it before proceeding.
+
+Do not repeatedly ask questions about details that can be reasonably decided by a senior engineer.
+
+Do not stop after generating a visual prototype.
+
+Do not stop after implementing the landing page.
+
+Do not stop after integrating Gemini.
+
+Complete the core end-to-end workflow.
+
+The final deliverable must be a functional, tested, deployable educational AI application.
+
+Start by inspecting the current Google AI Studio project environment, establishing the implementation plan, and then building the first working end-to-end version of ingat.ai.
+
+Your objective is not to produce the appearance of a finished product.
+
+Your objective is to deliver a working product.
